@@ -6,7 +6,7 @@ public class Block_Cipher
     public static void main(String[] args)
     {
         Scanner input= new Scanner(System.in);
-        //Scanner fileInput= new Scanner(new File("archive.enc"));
+        Scanner fileInput= new Scanner(new File("Cryptography/archive.enc"));
         //actual encryption key
         int[] encryption_key= {1,4,3,2};
         //indexed version of key
