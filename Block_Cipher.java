@@ -58,7 +58,7 @@ public class Block_Cipher
                     // adder-=4;
                     for(indexD2=0; indexD2<4; indexD2++)
                     {
-                        decryptArray[indexD2]= scrambledArray[encryption_index[indexD2]];
+                        decryptArray[indexD*4+ encryption_index[indexD2]]= scrambledArray[indexD2+indexD*4];
                     }
                 
                     
@@ -87,19 +87,26 @@ public class Block_Cipher
                 {
                     
 
-                    if(indexC!=0)
-                    {
-                        indexC2= indexC-1;
-                    }
-                    if(indexC!=0 && indexC2!=0 && indexC2%2==0)
-                    {
-                        encryptArray[indexC]= scrambledArray[indexC-2];
-                        encryptArray[indexC-2]= scrambledArray[indexC];
+                    // if(indexC!=0)
+                    // {
+                    //     indexC2= indexC-1;
+                    // }
+                    // if(indexC!=0 && indexC2!=0 && indexC2%2==0)
+                    // {
+                    //     encryptArray[indexC]= scrambledArray[indexC-2];
+                    //     encryptArray[indexC-2]= scrambledArray[indexC];
 
-                    }
-                    else
+                    // }
+                    // else
+                    // {
+                    //     encryptArray[indexC]=scrambledArray[indexC];
+                    // }
+                    for(int i=0; i<message.length()/4; i++)
                     {
-                        encryptArray[indexC]=scrambledArray[indexC];
+                        for(int j=0; j<4; j++)
+                        {
+                            encryptArray[i*4+j]= scrambledArray[i*4+ encryption_index[j]];
+                        }
                     }
                     
                 }
