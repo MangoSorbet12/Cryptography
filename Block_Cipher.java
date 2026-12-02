@@ -1,10 +1,12 @@
 package Cryptography;
 import java.util.Scanner;
+import java.io.*;
 public class Block_Cipher 
 {
     public static void main(String[] args)
     {
         Scanner input= new Scanner(System.in);
+        //Scanner fileInput= new Scanner(new File("archive.enc"));
         //actual encryption key
         int[] encryption_key= {1,4,3,2};
         //indexed version of key
@@ -15,8 +17,7 @@ public class Block_Cipher
 
         int indexC2=0;
         int indexD2=0;
-        int index=0;
-        int adder=0;
+ 
         
 
 
@@ -49,20 +50,13 @@ public class Block_Cipher
 
                 for(int indexD=0; indexD<message.length()/4; indexD++)
                 {
-                    // for(indexD2=indexD2+index; indexD2<indexD2+4; indexD2++)
-                    // {  
-                    //     decryptArray[indexD2]= scrambledArray[encryption_index[adder]+index];
-                    //     adder++;
-                    // }
-                    // index+=4;
-                    // adder-=4;
+                    
                     for(indexD2=0; indexD2<4; indexD2++)
                     {
                         decryptArray[indexD*4+ encryption_index[indexD2]]= scrambledArray[indexD2+indexD*4];
                     }
                 
-                    
-                   
+
                 }
                 System.out.println("Decrypted Key: ");
 
@@ -83,33 +77,16 @@ public class Block_Cipher
 
                 String[] encryptArray= new String[message.length()];
 
-                for(int indexC= 0; indexC<scrambledArray.length; indexC++)
+                   
+                for(int indexC=0; indexC<message.length()/4; indexC++)
                 {
-                    
-
-                    // if(indexC!=0)
-                    // {
-                    //     indexC2= indexC-1;
-                    // }
-                    // if(indexC!=0 && indexC2!=0 && indexC2%2==0)
-                    // {
-                    //     encryptArray[indexC]= scrambledArray[indexC-2];
-                    //     encryptArray[indexC-2]= scrambledArray[indexC];
-
-                    // }
-                    // else
-                    // {
-                    //     encryptArray[indexC]=scrambledArray[indexC];
-                    // }
-                    for(int i=0; i<message.length()/4; i++)
+                    for(indexC2=0; indexC2<4; indexC2++)
                     {
-                        for(int j=0; j<4; j++)
-                        {
-                            encryptArray[i*4+j]= scrambledArray[i*4+ encryption_index[j]];
-                        }
+                        encryptArray[indexC*4+indexC2]= scrambledArray[indexC*4+ encryption_index[indexC2]];
                     }
-                    
                 }
+                    
+                
                 System.out.println("Encrypted Key: ");
 
                 for(int printC=0; printC<encryptArray.length; printC++)

@@ -1,11 +1,13 @@
 package Cryptography;
 import java.util.Scanner;
 
+
 public class Caesar_Cipher 
 {
     public static void main(String[] args)
     {  
         Scanner input= new Scanner(System.in);
+     
         String message= "";
         
         String alphabet= "abcdefghijklmnopqrstuvwxyz";
