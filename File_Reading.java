@@ -39,7 +39,7 @@ public class File_Reading
             }
                 
 
-            }
+        }
             System.out.println("Decrypted Key: ");
 
                 
@@ -50,38 +50,70 @@ public class File_Reading
             
             //____________________________________________________________________
 
-            String fileMessage2="";
+            // String fileMessage2="";
+            // while(fileInput2.hasNext())
+            // {
+            //     fileMessage2= fileInput2.nextLine();
+                
+            // }
+            // //System.out.println(fileMessage2);
+            // fileInput2.close();
+            // if(fileMessage2.length()%4!=0)
+            // {
+            //     System.out.println("Sorry, but this file does not have multiples of 4");
+            // }
+                
+            // char[] file2= fileMessage2.toCharArray();
+                
+
+            // char[] decryptFileArray2= new char[fileMessage2.length()];
+
+            // for(int i=0; i<fileMessage2.length()/4; i++)
+            // {
+                    
+            //     for(int j=0; j<4; j++)
+            //     {
+            //         decryptFileArray2[i*4+ encryption_index[j]]= file2[j+i*4];
+            //     }
+                
+
+            // }
+            // System.out.println("Decrypted Key: ");
+
+                
+            // String decryptFile2= new String(decryptFileArray2);
+            // System.out.println(decryptFile2);
+
+            int counter=0;
             while(fileInput2.hasNext())
             {
-                fileMessage2= fileInput2.nextLine();
-                
+                counter++;
             }
-            //System.out.println(fileMessage2);
+            System.out.println(counter);
+            String[] archiveArray= new String[counter];
+            for(int a=0; a<archiveArray.length; a++)
+            {
+                archiveArray[a]= fileInput2.next();
+            }
             fileInput2.close();
-            if(fileMessage2.length()%4!=0)
+            //String[] newArchiveArray= new String[counter];
+            for(int outer=0; outer<archiveArray.length; counter++)
             {
-                System.out.println("Sorry, but this file does not have multiples of 4");
-            }
-                
-            char[] file2= fileMessage2.toCharArray();
-                
-
-            char[] decryptFileArray2= new char[fileMessage2.length()];
-
-            for(int i=0; i<fileMessage2.length()/4; i++)
-            {
-                    
-                for(int j=0; j<4; j++)
+                for(int inner=outer+1; inner<archiveArray.length-1; inner++)
                 {
-                    decryptFileArray2[i*4+ encryption_index[j]]= file2[j+i*4];
+                    if(archiveArray[outer].equals(archiveArray[inner]))
+                    {
+                        archiveArray[inner]=null;
+                    }
                 }
-                
-
             }
-            System.out.println("Decrypted Key: ");
+            for(int x=0; x<archiveArray.length; x++)
+            {
+                if(!archiveArray[x].equals(null))
+                {
+                    System.out.print(archiveArray[x]+" ");
+                }
+            }
 
-                
-            String decryptFile2= new String(decryptFileArray2);
-            System.out.println(decryptFile2);
     }
 }
