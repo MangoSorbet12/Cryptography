@@ -6,8 +6,8 @@ public class Block_Cipher
     public static void main(String[] args) throws IOException
     {
         Scanner input= new Scanner(System.in);
-        Scanner fileInput2= new Scanner(new File("Cryptography/archive.enc"));
-        Scanner fileInput1= new Scanner(new File("Cryptography/instructions.enc"));
+        //Scanner fileInput2= new Scanner(new File("Cryptography/archive.enc"));
+        //Scanner fileInput1= new Scanner(new File("Cryptography/instructions.enc"));
         //actual encryption key
         int[] encryption_key= {1,4,3,2};
         //indexed version of key
