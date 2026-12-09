@@ -57,7 +57,7 @@ public class File_Reading
                 
             }
             //System.out.println(fileMessage2);
-            fileInput2.close();
+            //fileInput2.close();
             if(fileMessage2.length()%4!=0)
             {
                 System.out.println("Sorry, but this file does not have multiples of 4");
@@ -94,6 +94,7 @@ public class File_Reading
             while(input2.hasNext())
             {
                 counter++;
+                System.out.println(counter);
             }
             input2.close();
 
