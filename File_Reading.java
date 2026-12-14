@@ -30,16 +30,17 @@ public class File_Reading
 
         char[] decryptFileArray1= new char[fileMessage1.length()];
 
-        for(int i=0; i<fileMessage1.length()/4; i++)
-        {
+        // for(int i=0; i<fileMessage1.length()/4; i++)
+        // {
                     
-            for(int j=0; j<4; j++)
-            {
-                decryptFileArray1[i*4+ encryption_index[j]]= file1[j+i*4];
-            }
+        //     for(int j=0; j<4; j++)
+        //     {
+        //         decryptFileArray1[i*4+ encryption_index[j]]= file1[j+i*4];
+        //     }
                 
 
-        }
+        // }
+            blockCipher(decryptFileArray1, fileMessage1, file1, encryption_index);
             System.out.println("Decrypted Key: ");
 
                 
@@ -51,33 +52,45 @@ public class File_Reading
             //____________________________________________________________________
 
             String fileMessage2="";
+            int counter=0;
             while(fileInput2.hasNext())
             {
                 fileMessage2= fileInput2.nextLine();
                 
+                
             }
             //System.out.println(fileMessage2);
-            //fileInput2.close();
+            fileInput2.close();
             if(fileMessage2.length()%4!=0)
             {
                 System.out.println("Sorry, but this file does not have multiples of 4");
             }
+            for(int a=0; a<fileMessage2.length(); a++)
+            {
+                if(fileMessage2.contains(" "))
+                {
+                    counter++;
+                }
+            }
+            System.out.println(counter);
                 
             char[] file2= fileMessage2.toCharArray();
                 
 
             char[] decryptFileArray2= new char[fileMessage2.length()];
 
-            for(int i=0; i<fileMessage2.length()/4; i++)
-            {
+            // for(int i=0; i<fileMessage2.length()/4; i++)
+            // {
                     
-                for(int j=0; j<4; j++)
-                {
-                    decryptFileArray2[i*4+ encryption_index[j]]= file2[j+i*4];
-                }
+            //     for(int j=0; j<4; j++)
+            //     {
+            //         decryptFileArray2[i*4+ encryption_index[j]]= file2[j+i*4];
+            //     }
                 
 
-            }
+            // }
+
+            blockCipher(decryptFileArray2, fileMessage2, file2, encryption_index);
             System.out.println("Decrypted Key: ");
 
                 
@@ -87,20 +100,20 @@ public class File_Reading
             //++++++++++++++++++++++++++++++++++++++++++++++++++
 
             System.out.println("--------------------------------------------");
-            int counter=0;
-            Scanner input2= new Scanner(new File("Cryptography/archive.enc"));
-            //input2.close();
+            //int counter=0;
+            // Scanner input2= new Scanner(new File("Cryptography/archive.enc"));
+     
             
-            while(input2.hasNext())
-            {
-                counter++;
-                System.out.println(counter);
-            }
-            input2.close();
+            // while(input2.hasNext())
+            // {
+            //     counter++;
+            //     System.out.println(counter);
+            // }
+            // input2.close();
 
 
             System.out.println("Counter: "+counter);
-            String[] archiveArray= new String[counter];
+            String[] archiveArray= new String[counter+1];
             //Scanner archiveInput= new Scanner(System.in);
             Scanner otherInput2= new Scanner(new File("Cryptography/archive.enc"));
             for(int a=0; a<archiveArray.length; a++)
@@ -140,5 +153,19 @@ public class File_Reading
             System.out.println(c);
             System.out.println(archiveArray[0]);
 
+    }
+
+    public static void blockCipher(char[] decryptCharArray, String nameOfMessage, char[] charFile, int[] encryptionIndex)
+    {
+        for(int i=0; i<nameOfMessage.length()/4; i++)
+        {
+                    
+            for(int j=0; j<4; j++)
+            {
+                decryptCharArray[i*4+ encryptionIndex[j]]= charFile[j+i*4];
+            }
+                
+
+        }
     }
 }
