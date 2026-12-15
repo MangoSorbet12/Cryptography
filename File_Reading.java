@@ -115,14 +115,16 @@ public class File_Reading
             System.out.println("Counter: "+counter);
             String[] archiveArray= new String[counter+1];
             //Scanner archiveInput= new Scanner(System.in);
-            Scanner otherInput2= new Scanner(new File("Cryptography/archive.enc"));
+            // Scanner otherInput2= new Scanner(new File("Cryptography/archive.enc"));
             for(int a=0; a<archiveArray.length; a++)
             {
-                archiveArray[a]= otherInput2.next();
+                archiveArray[a]= decryptFile2.substring(a, decryptFile2.indexOf(" "));
+                
                 
             }
+            System.out.println(archiveArray[0]);
             //fileInput2.close();
-            otherInput2.close();
+            //otherInput2.close();
             //archiveInput.close();
             //String[] newArchiveArray= new String[counter];
             
@@ -164,6 +166,7 @@ public class File_Reading
             {
                 decryptCharArray[i*4+ encryptionIndex[j]]= charFile[j+i*4];
             }
+
                 
 
         }
