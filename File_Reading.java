@@ -116,12 +116,17 @@ public class File_Reading
             String[] archiveArray= new String[counter+1];
             //Scanner archiveInput= new Scanner(System.in);
             // Scanner otherInput2= new Scanner(new File("Cryptography/archive.enc"));
+
+            int num=0;
             for(int a=0; a<archiveArray.length; a++)
             {
-                archiveArray[a]= decryptFile2.substring(a, decryptFile2.indexOf(" "));
-                
+                archiveArray[a]= decryptFile2.substring(num, decryptFile2.indexOf(" ", num+1));
+                num= num + decryptFile2.indexOf(" ") +1;
                 
             }
+            System.out.println("Space Index: "+decryptFile2.indexOf(" "));
+
+
             System.out.println(archiveArray[0]);
             //fileInput2.close();
             //otherInput2.close();
