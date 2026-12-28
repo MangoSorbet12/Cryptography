@@ -116,37 +116,37 @@ public class File_Reading
             System.out.println(archiveArray[1409]);
             //System.out.println(archiveArray[1410]);
            
-            
-            for(int outer=0; outer<archiveArray.length; counter++)
+            int num1=0;
+            int num2=0;
+            String archiveMessage= "";
+            String lowerCase= decryptFile2.toLowerCase();
+
+            for(int o=0; o<archiveArray.length; o++)
             {
-                for(int inner=outer+1; inner<archiveArray.length-1; inner++)
+                String archive= archiveArray[o].toLowerCase();
+                num1= lowerCase.indexOf(archive);
+                num2= lowerCase.indexOf(archive,num1+1);
+                //System.out.println(num2);
+                if(num2==-1)
                 {
-                    if(archiveArray[outer]!=null && archiveArray[inner]!= null)
-                    {
-                        if(archiveArray[outer].equalsIgnoreCase(archiveArray[inner]))
-                        {
-                            archiveArray[inner]=null;
-                            archiveArray[outer]=null;
-                            
-                        }
-                        System.out.println("Outer: "+archiveArray[outer]);
-                        System.out.println("Inner: "+archiveArray[inner]);
-                    }
+                    archiveMessage= archiveMessage + archiveArray[o] + " ";
                 }
             }
+
+            System.out.println("Message:"+archiveMessage);
             
-            for(int x=0; x<archiveArray.length; x++)
-            {
-                System.out.println("Archive Decoded Message: ");
-                if(!(archiveArray[x].equals(null)))
-                {
+            // for(int x=0; x<archiveArray.length; x++)
+            // {
+            //     System.out.println("Archive Decoded Message: ");
+            //     if(!(archiveArray[x].equals(null)))
+            //     {
                     
-                    System.out.print(archiveArray[x]+" ");
-                }
+            //         System.out.print(archiveArray[x]+" ");
+            //     }
             
-            }
+            // }
             
-            System.out.println(archiveArray[0]);
+            //System.out.println(archiveArray[0]);
 
     }
 
