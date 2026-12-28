@@ -65,85 +65,76 @@ public class File_Reading
             {
                 System.out.println("Sorry, but this file does not have multiples of 4");
             }
-            for(int a=0; a<fileMessage2.length(); a++)
-            {
-                if(fileMessage2.contains(" "))
-                {
-                    counter++;
-                }
-            }
-            System.out.println(counter);
+            
                 
             char[] file2= fileMessage2.toCharArray();
                 
 
             char[] decryptFileArray2= new char[fileMessage2.length()];
 
-            // for(int i=0; i<fileMessage2.length()/4; i++)
-            // {
-                    
-            //     for(int j=0; j<4; j++)
-            //     {
-            //         decryptFileArray2[i*4+ encryption_index[j]]= file2[j+i*4];
-            //     }
-                
-
-            // }
+            
 
             blockCipher(decryptFileArray2, fileMessage2, file2, encryption_index);
             System.out.println("Decrypted Key: ");
 
                 
             String decryptFile2= new String(decryptFileArray2);
-            //System.out.println(decryptFile2);
+            System.out.println(decryptFile2);
 
             //++++++++++++++++++++++++++++++++++++++++++++++++++
 
             System.out.println("--------------------------------------------");
-            //int counter=0;
-            // Scanner input2= new Scanner(new File("Cryptography/archive.enc"));
-     
             
-            // while(input2.hasNext())
-            // {
-            //     counter++;
-            //     System.out.println(counter);
-            // }
-            // input2.close();
+            for(int a=0; a<decryptFileArray2.length; a++)
+            {
+                if(decryptFileArray2[a]==' ')
+                {
+                    counter++;
+                }
+            }
 
 
             System.out.println("Counter: "+counter);
             String[] archiveArray= new String[counter+1];
+            System.out.println("Length of Array: "+archiveArray.length);
             //Scanner archiveInput= new Scanner(System.in);
             // Scanner otherInput2= new Scanner(new File("Cryptography/archive.enc"));
+            System.out.println("Index of: "+decryptFile2.indexOf(" ",0));
+            //System.out.println(decryptFile2.substring(0, decryptFile2.indexOf(" ", 0)));
 
             int num=0;
-            for(int a=0; a<archiveArray.length; a++)
+            for(int a=0; a<archiveArray.length-1; a++)
             {
-                archiveArray[a]= decryptFile2.substring(num, decryptFile2.indexOf(" ", num+1));
-                num= num + decryptFile2.indexOf(" ") +1;
+                archiveArray[a]= decryptFile2.substring(num, decryptFile2.indexOf(" ", num));
+                //System.out.println(archiveArray[a]);
+                num= decryptFile2.indexOf(" ", num) +1;
+                //System.out.println("Num: "+num);
+                //System.out.println("a: "+a);
                 
             }
-            System.out.println("Space Index: "+decryptFile2.indexOf(" "));
-
-
-            System.out.println(archiveArray[0]);
-            //fileInput2.close();
-            //otherInput2.close();
-            //archiveInput.close();
-            //String[] newArchiveArray= new String[counter];
+            archiveArray[1409]= decryptFile2.substring(num);
+            System.out.println(archiveArray[1409]);
+            //System.out.println(archiveArray[1410]);
+           
             
             for(int outer=0; outer<archiveArray.length; counter++)
             {
                 for(int inner=outer+1; inner<archiveArray.length-1; inner++)
                 {
-                    if(archiveArray[outer].equals(archiveArray[inner]))
+                    if(archiveArray[outer]!=null && archiveArray[inner]!= null)
                     {
-                        archiveArray[inner]=null;
+                        if(archiveArray[outer].equalsIgnoreCase(archiveArray[inner]))
+                        {
+                            archiveArray[inner]=null;
+                            archiveArray[outer]=null;
+                            
+                        }
+                        System.out.println("Outer: "+archiveArray[outer]);
+                        System.out.println("Inner: "+archiveArray[inner]);
                     }
                 }
             }
-            int c=0;
+            
             for(int x=0; x<archiveArray.length; x++)
             {
                 System.out.println("Archive Decoded Message: ");
@@ -152,12 +143,9 @@ public class File_Reading
                     
                     System.out.print(archiveArray[x]+" ");
                 }
-                else
-                {
-                    c++;
-                }
+            
             }
-            System.out.println(c);
+            
             System.out.println(archiveArray[0]);
 
     }
