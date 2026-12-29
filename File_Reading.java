@@ -45,7 +45,7 @@ public class File_Reading
 
                 
             String decryptFile1= new String(decryptFileArray1);
-            //System.out.println(decryptFile1);
+            System.out.println(decryptFile1);
             //System.out.println(decryptFile1.length());
             System.out.println("____________________________________________________________________________");
             
@@ -79,7 +79,7 @@ public class File_Reading
 
                 
             String decryptFile2= new String(decryptFileArray2);
-            System.out.println(decryptFile2);
+            //System.out.println(decryptFile2);
 
             //++++++++++++++++++++++++++++++++++++++++++++++++++
 
